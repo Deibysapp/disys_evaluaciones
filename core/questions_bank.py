@@ -1,4 +1,5 @@
-# =========================================================================
+BANCO_PREGUNTAS = {
+    # =========================================================================
     # 01. ADMINISTRADOR DE VENTAS (CJS-ADV) - VERSIÓN EXIGENTE (0-3 PTS)
     # =========================================================================
     "01_ADMINISTRADOR_DE_VENTAS": {
@@ -6740,4 +6741,9 @@
                 }
             }
         }
-    },
+    }
+}
+
+def obtener_datos_test(perfil_key):
+    """Retorna la configuración y preguntas de un perfil desde BANCO_PREGUNTAS."""
+    return BANCO_PREGUNTAS.get(perfil_key, {})

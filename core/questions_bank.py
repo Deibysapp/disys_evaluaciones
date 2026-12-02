@@ -6747,3 +6747,70 @@ BANCO_PREGUNTAS = {
 def obtener_datos_test(perfil_key):
     """Retorna la configuración y preguntas de un perfil desde BANCO_PREGUNTAS."""
     return BANCO_PREGUNTAS.get(perfil_key, {})
+
+
+def obtener_datos_test(perfil_key):
+    """Retorna la configuración y preguntas de un perfil desde BANCO_PREGUNTAS."""
+    return BANCO_PREGUNTAS.get(perfil_key, {})
+
+
+def calificar_respuestas_aspirante(perfil, respuestas, catalogo=None):
+    """Califica las respuestas (0-3 pts) de un aspirante para un perfil dado."""
+    if catalogo is None:
+        try:
+            from core.profiles_data import CATALOGO_PERFILES as catalogo
+        except ImportError:
+            catalogo = {}
+
+    datos_perfil = catalogo.get(perfil, {})
+    claves = datos_perfil.get("claves", {})
+    sinceridad_cfg = datos_perfil.get("sinceridad", {})
+    alertas_cfg = set(str(c).strip().upper() for c in datos_perfil.get("alertas_rojas", []))
+
+    puntos_obtenidos = 0
+    puntaje_maximo = 0
+    trampas = 0
+    alertas_detectadas = []
+    detalle_preguntas = {}
+
+    for num_preg in range(1, 31):
+        pesos = claves.get(num_preg, {"A": 0, "B": 0, "C": 0, "D": 0})
+        max_item = max(pesos.values()) if pesos else 3
+        puntaje_maximo += max_item
+
+        resp = respuestas.get(num_preg)
+        if resp is None:
+            resp = respuestas.get(str(num_preg))
+
+        letra = str(resp).strip().upper() if resp is not None else ""
+        pts = pesos.get(letra, 0)
+        puntos_obtenidos += pts
+
+        codigo_alerta = f"{num_preg}{letra}"
+        if letra and codigo_alerta in alertas_cfg:
+            alertas_detectadas.append(codigo_alerta)
+
+        cfg_sinc = sinceridad_cfg.get(num_preg) or sinceridad_cfg.get(str(num_preg))
+        if isinstance(cfg_sinc, dict) and letra == str(cfg_sinc.get("trampa", "")).strip().upper():
+            trampas += 1
+
+        detalle_preguntas[num_preg] = {
+            "respuesta": letra or None,
+            "puntos": pts,
+            "maximo": max_item,
+            "alerta_roja": bool(letra and codigo_alerta in alertas_cfg),
+        }
+
+    puntaje_total = round((puntos_obtenidos / puntaje_maximo) * 100, 2) if puntaje_maximo > 0 else 0.0
+
+    return {
+        "perfil": perfil,
+        "puntos_obtenidos": puntos_obtenidos,
+        "puntaje_maximo": puntaje_maximo,
+        "puntaje_total": puntaje_total,
+        "trampas": trampas,
+        "distorsion": trampas >= 2,
+        "alertas_rojas": alertas_detectadas,
+        "alerta_roja": len(alertas_detectadas) > 0,
+        "detalle_preguntas": detalle_preguntas,
+    }

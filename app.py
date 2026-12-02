@@ -121,18 +121,20 @@ if not st.session_state.authenticated:
                     st.error("Credenciales incorrectas o usuario suspendido.")
     st.stop()
 
+usuario_actual = st.session_state.get("user") or {}
+
 # -------------------------------------------------------------
 # BARRA LATERAL
 # -------------------------------------------------------------
 with st.sidebar:
     if os.path.exists("assets/logo.png"):
         st.image("assets/logo.png", use_container_width=True)
-    st.markdown(f"**Usuario:** {st.session_state.user['nombre']}")
-    st.markdown(f"**Rol:** `{st.session_state.user['rol']}` | **Sede:** {st.session_state.user['sucursal']}")
+    st.markdown(f"**Usuario:** {usuario_actual.get('nombre', 'Evaluador')}")
+    st.markdown(f"**Rol:** `{usuario_actual.get('rol', 'EVALUADOR')}` | **Sede:** {usuario_actual.get('sucursal', 'General')}")
     st.markdown("---")
     
     opciones_menu = ["Nueva Evaluación (Auditoría Pericial)", "Historial de Expedientes"]
-    if st.session_state.user["rol"] == "MASTER":
+    if usuario_actual.get("rol") == "MASTER":
         opciones_menu.append("Panel Master (Gestión de Usuarios)")
         
     menu_seleccionado = st.radio("Navegación:", opciones_menu)
@@ -162,10 +164,10 @@ if menu_seleccionado == "Nueva Evaluación (Auditoría Pericial)":
                 return f"{nombre_limpio.title()} ({cod})"
 
             perfil_sel = st.selectbox("Seleccione Perfil Organizacional:", perfiles_keys, format_func=formatear_perfil)
-            sucursal_eval = st.text_input("Sede / Sucursal", value=st.session_state.user["sucursal"])
+            sucursal_eval = st.text_input("Sede / Sucursal", value=usuario_actual.get("sucursal", "Planta Central"))
         with c3:
             fecha_eval = st.date_input("Fecha de Aplicación", datetime.now())
-            evaluador_nom = st.text_input("Evaluador Responsable", value=st.session_state.user["nombre"])
+            evaluador_nom = st.text_input("Evaluador Responsable", value=usuario_actual.get("nombre", ""))
 
         cfg_perfil = CATALOGO_PERFILES.get(perfil_sel, {"nombre": perfil_sel, "departamento": "GENERAL"})
         preguntas_actuales = BANCO_PREGUNTAS.get(perfil_sel, {}).get("preguntas", [])
@@ -218,12 +220,17 @@ if menu_seleccionado == "Nueva Evaluación (Auditoría Pericial)":
                     # 1. Calificación matemática
                     llave_perfil = str(cfg_perfil.get("codigo") or cfg_perfil.get("nombre") or "")
                     try:
-                        # Intenta enviar el diccionario normalizado
                         calificacion = calificar_respuestas_aspirante(llave_perfil, respuestas_ingresadas)
                     except AttributeError:
-                        # Si el motor da error ".split()", es porque exige recibir las respuestas como texto
                         resp_texto = ",".join([str(respuestas_ingresadas[k]) for k in sorted(respuestas_ingresadas.keys())])
                         calificacion = calificar_respuestas_aspirante(llave_perfil, resp_texto)
+
+                    p_total = calificacion.get("puntaje_total", 0.0)
+                    p_fase1 = calificacion.get("puntaje_fase1", p_total)
+                    p_fase2 = calificacion.get("puntaje_fase2", p_total)
+                    dist_val = calificacion.get("distorsion", False)
+                    alerta_val = bool(calificacion.get("alerta_roja", False))
+                    detalle_val = calificacion.get("detalle_alerta") or ", ".join(calificacion.get("alertas_rojas", [])) or "Sin alertas críticas"
 
                     datos_aspirante = {
                         "nombre": candidato_nombre,
@@ -232,12 +239,12 @@ if menu_seleccionado == "Nueva Evaluación (Auditoría Pericial)":
                         "sucursal": sucursal_eval,
                         "fecha": fecha_eval.strftime("%d/%m/%Y"),
                         "evaluador": evaluador_nom,
-                        "puntaje_fase1": calificacion["puntaje_fase1"],
-                        "puntaje_fase2": calificacion["puntaje_fase2"],
-                        "puntaje_total": calificacion["puntaje_total"],
-                        "distorsion": calificacion["distorsion"],
-                        "alerta_roja": calificacion["alerta_roja"],
-                        "detalle_alerta": calificacion["detalle_alerta"]
+                        "puntaje_fase1": p_fase1,
+                        "puntaje_fase2": p_fase2,
+                        "puntaje_total": p_total,
+                        "distorsion": dist_val,
+                        "alerta_roja": alerta_val,
+                        "detalle_alerta": detalle_val
                     }
 
                     # 2. Dictamen con IA
@@ -258,20 +265,20 @@ if menu_seleccionado == "Nueva Evaluación (Auditoría Pericial)":
                             candidato_nombre=candidato_nombre,
                             candidato_cedula=candidato_cedula,
                             perfil_evaluado=cfg_perfil["nombre"],
-                            evaluador_username=st.session_state.user["username"],
+                            evaluador_username=usuario_actual.get("username", "sistema"),
                             sucursal=sucursal_eval,
-                            puntaje_fase1=calificacion["puntaje_fase1"],
-                            puntaje_fase2=calificacion["puntaje_fase2"],
-                            puntaje_total_ponderado=calificacion["puntaje_total"],
-                            sinceridad_distorsion=calificacion["distorsion"],
-                            alerta_roja=1 if calificacion["alerta_roja"] else 0,
-                            detalle_alerta=calificacion["detalle_alerta"],
+                            puntaje_fase1=p_fase1,
+                            puntaje_fase2=p_fase2,
+                            puntaje_total_ponderado=p_total,
+                            sinceridad_distorsion=dist_val,
+                            alerta_roja=1 if alerta_val else 0,
+                            detalle_alerta=detalle_val,
                             dictamen_final=informe_resultado,
                             fecha_evaluacion=datetime.now()
                         )
                         db.add(nueva_eval)
                         db.commit()
-                    except Exception as e_db:
+                    except Exception:
                         db.rollback()
                     finally:
                         db.close()
@@ -285,7 +292,15 @@ if menu_seleccionado == "Nueva Evaluación (Auditoría Pericial)":
 
                     # 5. Persistencia para la interfaz
                     st.session_state["evaluacion_completada"] = True
-                    st.session_state["calificacion"] = calificacion
+                    st.session_state["calificacion"] = {
+                        **calificacion,
+                        "puntaje_total": p_total,
+                        "puntaje_fase1": p_fase1,
+                        "puntaje_fase2": p_fase2,
+                        "distorsion": dist_val,
+                        "alerta_roja": alerta_val,
+                        "detalle_alerta": detalle_val,
+                    }
                     st.session_state["pdf_bytes"] = pdf_bytes_dictamen
                     st.session_state["informe_resultado"] = informe_resultado
                     st.session_state["cedula_eval"] = candidato_cedula
@@ -295,7 +310,7 @@ if menu_seleccionado == "Nueva Evaluación (Auditoría Pericial)":
                 except Exception as e_proc:
                     st.error(f"Error procesando el peritaje: {e_proc}")
 
-       # Panel de Resumen Ejecutivo y Descargas
+    # Panel de Resumen Ejecutivo y Descargas
     if st.session_state.get("evaluacion_completada"):
         res = st.session_state["calificacion"]
 
@@ -343,7 +358,8 @@ if menu_seleccionado == "Nueva Evaluación (Auditoría Pericial)":
                 file_name=f"Informe_{st.session_state['cedula_eval']}.txt",
                 use_container_width=True
             )
-   # -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
 # HISTORIAL Y GESTIÓN DE EXPEDIENTES
 # -----------------------------------------------------------------------------
 elif menu_seleccionado == "Historial de Expedientes":
@@ -352,13 +368,11 @@ elif menu_seleccionado == "Historial de Expedientes":
 
     db = SessionLocal()
     try:
-        # Filtrado por sucursal si no es MASTER
         query = db.query(Evaluacion)
-        if st.session_state.user["rol"] != "MASTER":
-            query = query.filter(Evaluacion.sucursal == st.session_state.user["sucursal"])
+        if usuario_actual.get("rol") != "MASTER":
+            query = query.filter(Evaluacion.sucursal == usuario_actual.get("sucursal"))
         registros = query.order_by(Evaluacion.fecha_evaluacion.desc()).all()
         if registros:
-            # 1. Tabla informativa
             tabla = []
             for r in registros:
                 tabla.append({
@@ -373,8 +387,7 @@ elif menu_seleccionado == "Historial de Expedientes":
                 })
             st.dataframe(tabla, use_container_width=True)
 
-            # 2. Módulo exclusivo para MASTER: Depurar expedientes de prueba
-            if st.session_state.user["rol"] == "MASTER":
+            if usuario_actual.get("rol") == "MASTER":
                 st.markdown("---")
                 with st.expander("🛠️ PANEL DEPURADOR DE EXPEDIENTES (SOLO MASTER)", expanded=False):
                     st.caption("Selecciona uno o más expedientes de prueba para eliminarlos permanentemente de la base de datos:")
@@ -459,7 +472,7 @@ elif menu_seleccionado == "Panel Master (Gestión de Usuarios)":
                 col_u1.markdown(f"**{usr.nombre_completo}** (`{usr.username}`)")
                 col_u2.markdown(f"Rol: `{usr.rol}` | Sede: {usr.sucursal}")
                 col_u3.markdown(f"{'🟢 Activo' if usr.activo else '🔴 Suspendido'}")
-                if usr.username != st.session_state.user["username"]:
+                if usr.username != usuario_actual.get("username"):
                     btn_label = "Suspender" if usr.activo else "Activar"
                     if col_u4.button(btn_label, key=f"btn_usr_{usr.id}"):
                         usr.activo = not usr.activo

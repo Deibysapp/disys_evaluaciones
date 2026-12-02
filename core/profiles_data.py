@@ -1,230 +1,4 @@
-CATALOGO_PERFILES = {
-    "11_ASESOR_DE_VENTAS": {
-        "nombre": "Asesor de Ventas",
-        "departamento": "VENTAS_Y_COMERCIAL",
-        "dimensiones": ["Gestión y Cierre Comercial", "Cobranza y Apego a Políticas", "Disciplina en Ruta y Cobertura", "Manejo de Objeciones y Ética"],
-        "claves": {
-            1: "B", 2: "B", 3: "C", 4: "B", 5: "C", 6: "B", 7: "B", 8: "B", 9: "B", 10: "B",
-            11: "B", 12: "A", 13: "B", 14: "B", 15: "B", 16: "B", 17: "B", 18: "B", 19: "B", 20: "B",
-            21: "B", 22: "B", 23: "B", 24: "B", 25: "B", 26: "B", 27: "B", 28: "B", 29: "B", 30: "B"
-        },
-        "sinceridad": {
-            2: {"trampa": "A", "sincero": "B"}, 7: {"trampa": "A", "sincero": "B"},
-            10: {"trampa": "A", "sincero": "B"}, 16: {"trampa": "A", "sincero": "B"},
-            20: {"trampa": "A", "sincero": "B"}, 24: {"trampa": "A", "sincero": "B"},
-            29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["3D", "4A", "5D", "6C", "8D", "11D", "12D", "15A", "17D", "19A", "25C", "26C", "27A", "27C"]
-    },
-    "12_ASISTENTE_ADMINISTRATIVO": {
-        "nombre": "Asistente Administrativo",
-        "departamento": "ADMINISTRACION",
-        "dimensiones": ["Soporte de Oficina", "Gestión Documental", "Atención Interna", "Procedimientos Administrativos"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "C", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "10A", "10B", "16A", "19A", "19D", "25A", "30A", "30D"]
-    },
-    "13_ASISTENTE_ADMINISTRATIVO_CONTABLE": {
-        "nombre": "Asistente Administrativo Contable",
-        "departamento": "CONTABILIDAD_Y_FINANZAS",
-        "dimensiones": ["Cierres Cata Suite", "Libros Fiscales Compras/Ventas", "Retenciones ISLR/SAMAT", "Conciliaciones y Provisiones"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "C", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "A", 22: "B", 23: "C", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "1B", "10A", "10B", "11D", "16A", "16C", "19A", "19D", "25A", "30A", "30D"]
-    },
-    "14_AYUDANTE_ALMACEN": {
-        "nombre": "Ayudante de Almacén",
-        "departamento": "ALMACEN_OPERACIONES",
-        "dimensiones": ["Recepción y Estiba", "Preparación de Pedidos (Picking)", "Rotación FIFO/FIFE", "Seguridad y Cuidados Físicos"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "A", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "2D", "10A", "16A", "19A", "19D", "21C", "25A", "30A"]
-    },
-    "15_AYUDANTE_DESPACHO": {
-        "nombre": "Ayudante de Despacho",
-        "departamento": "DESPACHO_Y_TRANSPORTE",
-        "dimensiones": ["Carga y Distribución Vial", "Entrega Segura en Cliente", "Custodia de Mercancía en Ruta", "Apego a Normas Viales"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "C", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "2C", "7D", "10A", "16A", "19A", "19D", "23C", "25A", "30A"]
-    },
-    "17_CONTADOR": {
-        "nombre": "Contador Público",
-        "departamento": "CONTABILIDAD_Y_FINANZAS",
-        "dimensiones": ["Estados Financieros VEN-NIF", "Auditoría Fiscal (SENIAT)", "Control Bancario y Pasivos", "Exactitud de Asientos y Costos"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "C", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "A", 22: "B", 23: "C", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "1B", "8C", "10A", "10B", "10C", "11D", "16A", "16C", "19A", "19D", "20D", "22C", "25A", "30A", "30D"]
-    },
-    "18_COORDINADOR_DE_VENTAS": {
-        "nombre": "Coordinador de Ventas",
-        "departamento": "DIRECCION_COMERCIAL",
-        "dimensiones": ["Estrategia Territorial", "Planes de Negocio y Crecimiento", "Reposición de Inventarios", "Salud de Cartera y Cobranzas"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "C", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "1B", "10A", "10B", "16A", "16B", "19A", "19D", "23B", "25A", "30A", "30D"]
-    },
-    "19_SUPERVISOR_DE_VENTAS": {
-        "nombre": "Supervisor de Ventas",
-        "departamento": "DIRECCION_COMERCIAL",
-        "dimensiones": ["Auditoría de Campo y Coaching", "Acompañamiento en Negociación", "Asignación de Activos Comerciales", "Gestión y Control de Cobranzas"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "C", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "1B", "10A", "10B", "16A", "16B", "19A", "19D", "23B", "25A", "30A", "30D"]
-    },
-    "20_COORDINADOR_DE_PROCESOS": {
-        "nombre": "Coordinador de Procesos",
-        "departamento": "CONTROL_DE_GESTION_Y_PROCESOS",
-        "dimensiones": ["Verificación de Procesos en Curso", "Auditoría de Devoluciones y Notas Débito", "Arqueos de Caja y Moneda Extranjera", "Diseño de Flujos y Capacitación"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "A", 17: "C", 18: "B", 20: "C",
-            21: "A", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["2A", "3B", "7D", "10A", "10B", "17D", "19A", "19D", "25A", "25B", "26A", "26C", "27C", "30A", "30D"]
-    },
-    "22_COORDINADOR_DE_OPERACIONES": {
-        "nombre": "Coordinador de Operaciones",
-        "departamento": "OPERACIONES_Y_LOGISTICA",
-        "dimensiones": ["Efectividad y Demanda Insatisfecha", "Gestión Presupuestaria y Desviaciones", "Seguridad Industrial y Normas 5S", "Permisologías y Deberes Fiscales"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "D", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "2A", "3C", "10A", "10B", "12A", "17B", "19A", "19D", "23D", "25A", "25B", "30A", "30D"]
-    },
-    "24_SUPERVISOR_DE_COBRANZA": {
-        "nombre": "Supervisor de Cobranza",
-        "departamento": "ADMINISTRACION_Y_COBRANZAS",
-        "dimensiones": ["Análisis de Solvencia y Desbloqueos", "Auditoría de Cartera (>31 días)", "Rutas Especiales P50 y P60", "Conciliación Bancaria y Cheques"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "A", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "1B", "3C", "10A", "10B", "12A", "18C", "19A", "19D", "25A", "26A", "30A", "30D"]
-    },
-    "26_JEFE_DE_LOGISTICA": {
-        "nombre": "Jefe de Logística",
-        "departamento": "CADENA_DE_SUMINISTRO",
-        "dimensiones": ["Flota y Mantenimiento Mecánico", "Carpetas Vehiculares y RCV", "Planta Eléctrica y Combustible", "Seguridad Integral de Sede"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "A", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "1B", "10A", "10B", "12C", "13B", "16A", "16B", "19A", "19D", "25A", "30A", "30D"]
-    },
-    "27_SUPERVISOR_DE_ALMACEN": {
-        "nombre": "Supervisor de Almacén",
-        "departamento": "ALMACEN_OPERACIONES",
-        "dimensiones": ["Control de Stocks y Ubicación", "Recepción y Fechas de Caducidad", "Rotación FIFO/FIFE", "Mantenimiento y Devoluciones"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "A", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "2D", "10A", "10B", "13B", "16A", "19A", "19D", "25A", "25B", "30A", "30D"]
-    },
-    "28_SUPERVISOR_DE_DESPACHO": {
-        "nombre": "Supervisor de Despacho",
-        "departamento": "DESPACHO_Y_TRANSPORTE",
-        "dimensiones": ["Equilibrio y Estiba en Camiones", "Ruteo Inteligente y Entregas", "Sinergia Almacén-Flota", "Apoyo en Cobranzas"],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "B", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "A", 22: "B", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": ["1A", "3B", "10A", "10B", "13B", "16A", "19A", "19D", "23D", "25A", "30A", "30D"]
-    },
-    # =========================================================================
+# =========================================================================
     # 01. ADMINISTRADOR DE VENTAS / ANALÍTICA COMERCIAL (CJS-ADV)
     # =========================================================================
     "01_ADMINISTRADOR_DE_VENTAS": {
@@ -237,22 +11,51 @@ CATALOGO_PERFILES = {
             "Liderazgo Funcional y Ética Comercial"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "B",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "B",
-            23: "A", 25: "D", 26: "D", 27: "B", 28: "A", 30: "C"
+            1:  {"D": 3, "A": 2, "B": 1, "C": 0},
+            2:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            3:  {"A": 3, "C": 2, "D": 1, "B": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "A": 2, "B": 1, "C": 0},
+            6:  {"C": 3, "A": 2, "D": 1, "B": 0},
+            7:  {"B": 3, "C": 2, "A": 1, "D": 0},
+            8:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "C": 2, "B": 1, "A": 0},
+            11: {"C": 3, "B": 2, "D": 1, "A": 0},
+            12: {"B": 3, "A": 2, "C": 1, "D": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"C": 3, "A": 2, "B": 1, "D": 0},
+            16: {"D": 3, "C": 2, "B": 1, "A": 0},
+            17: {"A": 3, "D": 2, "B": 1, "C": 0},
+            18: {"B": 3, "A": 2, "D": 1, "C": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "B": 2, "D": 1, "A": 0},
+            21: {"D": 3, "B": 2, "C": 1, "A": 0},
+            22: {"B": 3, "A": 2, "D": 1, "C": 0},
+            23: {"A": 3, "C": 2, "D": 1, "B": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"D": 3, "B": 2, "A": 1, "C": 0},
+            26: {"D": 3, "B": 2, "A": 1, "C": 0},
+            27: {"B": 3, "A": 2, "C": 1, "D": 0},
+            28: {"A": 3, "B": 2, "C": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "A": 1, "B": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "1B", "2A", "2C", "2D", "3B", "3C", "5A", "5B",
-            "9B", "10A", "10B", "11A", "11D", "12D", "13B", "13C",
-            "15D", "16B", "17D", "18C", "18D", "19A", "19D", "20A",
-            "20B", "22A", "22D", "25A", "25B", "25C", "26C", "27A",
-            "27C", "27D", "30A", "30B", "30D"
+            "1B", "1C", "2C", "2D", "3B", "3D", "5B", "5C", "6B", "6D",
+            "7A", "7D", "8C", "10B", "10C", "11A", "11D", "12C", "12D",
+            "15D", "16A", "16C", "17C", "18A", "18C", "20A", "20B", "21A",
+            "21C", "22A", "22C", "23B", "23D", "24D", "25A", "25C", "26A",
+            "26C", "27C", "27D", "28C", "30A", "30B"
         ]
     },
 
@@ -269,21 +72,51 @@ CATALOGO_PERFILES = {
             "Planificación Presupuestaria y Auditoría Interna"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "B",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "A",
-            23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
+            1:  {"B": 3, "C": 2, "D": 1, "A": 0},
+            2:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            3:  {"A": 3, "D": 2, "C": 1, "B": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "A": 2, "C": 1, "B": 0},
+            6:  {"C": 3, "B": 2, "D": 1, "A": 0},
+            7:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            8:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "C": 2, "B": 1, "A": 0},
+            11: {"C": 3, "B": 2, "D": 1, "A": 0},
+            12: {"B": 3, "A": 2, "C": 1, "D": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"C": 3, "A": 2, "B": 1, "D": 0},
+            16: {"D": 3, "A": 2, "C": 1, "B": 0},
+            17: {"A": 3, "C": 2, "B": 1, "D": 0},
+            18: {"B": 3, "D": 2, "A": 1, "C": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "D": 2, "B": 1, "A": 0},
+            21: {"D": 3, "C": 2, "B": 1, "A": 0},
+            22: {"A": 3, "C": 2, "B": 1, "D": 0},
+            23: {"A": 3, "B": 2, "D": 1, "C": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "C": 2, "B": 1, "A": 0},
+            26: {"B": 3, "A": 2, "D": 1, "C": 0},
+            27: {"B": 3, "D": 2, "A": 1, "C": 0},
+            28: {"A": 3, "B": 2, "C": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1B", "2A", "2D", "3B", "3D", "5B", "5C", "7A", "7C",
-            "8C", "10A", "10C", "11A", "13B", "13C", "15A", "17B",
-            "17D", "19A", "19D", "20A", "20B", "21B", "21C", "22C",
-            "22D", "25A", "26A", "27A", "27C", "30A", "30D"
+            "1A", "2C", "3B", "5B", "6A", "6D", "7C", "7D", "8D", "10A",
+            "10B", "11A", "11D", "12A", "12C", "13B", "13D", "15D", "16B",
+            "16C", "17C", "17D", "18C", "20A", "20B", "21A", "21C", "22B",
+            "22D", "23C", "24A", "25A", "26C", "26D", "27A", "27C", "28C",
+            "28D", "30A"
         ]
     },
 
@@ -300,21 +133,50 @@ CATALOGO_PERFILES = {
             "Disciplina Laboral y Trabajo en Cuadrilla"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "B",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "B",
-            23: "A", 25: "C", 26: "D", 27: "B", 28: "A", 30: "C"
+            1:  {"D": 3, "B": 2, "C": 1, "A": 0},
+            2:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            3:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            4:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            5:  {"D": 3, "C": 2, "A": 1, "B": 0},
+            6:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            7:  {"B": 3, "C": 2, "D": 1, "A": 0},
+            8:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            9:  {"C": 3, "B": 2, "D": 1, "A": 0},
+            10: {"D": 3, "B": 2, "A": 1, "C": 0},
+            11: {"C": 3, "B": 2, "A": 1, "D": 0},
+            12: {"B": 3, "D": 2, "C": 1, "A": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"C": 3, "B": 2, "D": 1, "A": 0},
+            16: {"D": 3, "A": 2, "B": 1, "C": 0},
+            17: {"A": 3, "B": 2, "D": 1, "C": 0},
+            18: {"B": 3, "C": 2, "A": 1, "D": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "A": 2, "D": 1, "B": 0},
+            21: {"D": 3, "C": 2, "B": 1, "A": 0},
+            22: {"B": 3, "A": 2, "C": 1, "D": 0},
+            23: {"A": 3, "B": 2, "D": 1, "C": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"C": 3, "D": 2, "B": 1, "A": 0},
+            26: {"D": 3, "B": 2, "A": 1, "C": 0},
+            27: {"B": 3, "D": 2, "C": 1, "A": 0},
+            28: {"A": 3, "B": 2, "D": 1, "C": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "A": 2, "B": 1, "D": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "1B", "2A", "3B", "3C", "5A", "6A", "7A", "7C", "7D",
-            "8C", "10A", "10B", "10C", "11B", "12A", "13C", "15A", "17B",
-            "17C", "18A", "18D", "19A", "19D", "20A", "20B", "22C", "23C",
-            "25A", "25D", "26A", "26B", "27A", "28A", "28B", "28C", "30B", "30D"
+            "1A", "2C", "3C", "5B", "6A", "7A", "7D", "8C", "8D", "10C",
+            "11D", "12A", "12C", "13B", "13D", "15A", "15D", "16C", "17C",
+            "17D", "19A", "20B", "21A", "21B", "22C", "22D", "23C", "23D",
+            "24A", "25A", "26C", "27A", "28C", "30D"
         ]
     },
 
@@ -331,22 +193,51 @@ CATALOGO_PERFILES = {
             "Auditoría de Recaudación y Custodia de Valores"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "A",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "B",
-            23: "C", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
+            1:  {"D": 3, "A": 2, "C": 1, "B": 0},
+            2:  {"B": 3, "D": 2, "C": 1, "A": 0},
+            3:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "A": 2, "C": 1, "B": 0},
+            6:  {"C": 3, "A": 2, "B": 1, "D": 0},
+            7:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            8:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "C": 2, "B": 1, "A": 0},
+            11: {"C": 3, "A": 2, "B": 1, "D": 0},
+            12: {"B": 3, "C": 2, "D": 1, "A": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"C": 3, "D": 2, "B": 1, "A": 0},
+            16: {"D": 3, "B": 2, "A": 1, "C": 0},
+            17: {"A": 3, "B": 2, "D": 1, "C": 0},
+            18: {"B": 3, "A": 2, "D": 1, "C": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "D": 2, "B": 1, "A": 0},
+            21: {"D": 3, "A": 2, "C": 1, "B": 0},
+            22: {"B": 3, "C": 2, "A": 1, "D": 0},
+            23: {"C": 3, "B": 2, "D": 1, "A": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "C": 2, "B": 1, "A": 0},
+            26: {"B": 3, "A": 2, "C": 1, "D": 0},
+            27: {"B": 3, "A": 2, "D": 1, "C": 0},
+            28: {"A": 3, "D": 2, "B": 1, "C": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "B": 2, "A": 1, "D": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "1C", "2A", "2C", "2D", "3B", "3C", "5A", "5C",
-            "6A", "6D", "7B", "7C", "8B", "8C", "10A", "10C", "12A",
-            "12D", "13B", "13D", "15A", "15B", "15D", "16A", "17C",
-            "19A", "19D", "20A", "20B", "20D", "21A", "23A", "23B",
-            "25A", "25C", "27A", "27C", "28B", "28C", "28D", "30D"
+            "1B", "2A", "2C", "3D", "4A", "5C", "6B", "6D", "7D", "8C",
+            "8D", "10A", "10B", "11D", "12A", "12C", "13B", "13D", "15A",
+            "15B", "16A", "17B", "17C", "18C", "20A", "20B", "21A", "21C",
+            "22D", "23A", "23D", "24A", "25B", "26C", "26D", "27A", "27C",
+            "28B", "28C", "30D"
         ]
     },
 
@@ -363,22 +254,51 @@ CATALOGO_PERFILES = {
             "Abastecimiento Estratégico y Auditoría de Proveedores"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "B",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "B",
-            23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
+            1:  {"D": 3, "B": 2, "A": 1, "C": 0},
+            2:  {"B": 3, "D": 2, "C": 1, "A": 0},
+            3:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            4:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            5:  {"D": 3, "B": 2, "A": 1, "C": 0},
+            6:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            7:  {"B": 3, "C": 2, "A": 1, "D": 0},
+            8:  {"A": 3, "D": 2, "C": 1, "B": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "B": 2, "A": 1, "C": 0},
+            11: {"C": 3, "B": 2, "D": 1, "A": 0},
+            12: {"B": 3, "D": 2, "C": 1, "A": 0},
+            13: {"A": 3, "C": 2, "D": 1, "B": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"C": 3, "A": 2, "B": 1, "D": 0},
+            16: {"D": 3, "C": 2, "B": 1, "A": 0},
+            17: {"A": 3, "C": 2, "D": 1, "B": 0},
+            18: {"B": 3, "C": 2, "D": 1, "A": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "D": 2, "B": 1, "A": 0},
+            21: {"D": 3, "A": 2, "C": 1, "B": 0},
+            22: {"B": 3, "C": 2, "D": 1, "A": 0},
+            23: {"A": 3, "C": 2, "D": 1, "B": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "A": 2, "C": 1, "B": 0},
+            26: {"B": 3, "C": 2, "A": 1, "D": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"A": 3, "B": 2, "C": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "1C", "2A", "2C", "2D", "3B", "3C", "3D", "5A", "5C",
-            "6A", "6B", "6D", "7A", "7D", "8B", "8D", "10B", "11B", "11D",
-            "12C", "14B", "15A", "15B", "15D", "16B", "17B", "17D", "18A",
-            "19A", "19D", "20A", "20B", "21A", "21C", "24A", "25A", "25B",
-            "26A", "27A", "28B", "28C", "30A", "30D"
+            "1C", "2A", "2D", "3C", "5C", "6A", "6B", "6D", "7D", "8B",
+            "8C", "10A", "10C", "11A", "12A", "12D", "13B", "14B", "15B",
+            "15D", "16B", "17B", "17D", "18A", "18C", "20B", "21A", "21B",
+            "21C", "22A", "22C", "24A", "24D", "25B", "25C", "26A", "26D",
+            "27C", "27D", "28C", "28D", "30D"
         ]
     },
 
@@ -395,55 +315,56 @@ CATALOGO_PERFILES = {
             "Cierre Mensual y Transparencia en Balances"
         ],
         "claves": {
-            1: "B", 2: "D", 3: "A", 5: "C", 6: "B", 7: "D",
-            8: "A", 10: "B", 11: "D", 12: "A", 13: "C", 15: "B",
-            16: "D", 17: "A", 18: "C", 20: "B", 21: "D", 22: "A",
-            23: "C", 25: "B", 26: "D", 27: "A", 28: "C", 30: "B"
+            1:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            2:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            3:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            4:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            5:  {"D": 3, "A": 2, "B": 1, "C": 0},
+            6:  {"C": 3, "B": 2, "D": 1, "A": 0},
+            7:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            8:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "C": 2, "B": 1, "A": 0},
+            11: {"C": 3, "B": 2, "A": 1, "D": 0},
+            12: {"B": 3, "C": 2, "A": 1, "D": 0},
+            13: {"A": 3, "B": 2, "C": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"C": 3, "D": 2, "B": 1, "A": 0},
+            16: {"D": 3, "C": 2, "B": 1, "A": 0},
+            17: {"A": 3, "D": 2, "C": 1, "B": 0},
+            18: {"B": 3, "A": 2, "D": 1, "C": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"C": 3, "D": 2, "B": 1, "A": 0},
+            21: {"D": 3, "C": 2, "B": 1, "A": 0},
+            22: {"B": 3, "A": 2, "C": 1, "D": 0},
+            23: {"A": 3, "B": 2, "D": 1, "C": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "A": 2, "B": 1, "C": 0},
+            26: {"B": 3, "C": 2, "D": 1, "A": 0},
+            27: {"B": 3, "C": 2, "D": 1, "A": 0},
+            28: {"A": 3, "C": 2, "B": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "2A", "2C", "3C", "5A", "6D", "7C", "8C", "10A", "10C",
-            "11A", "13B", "15D", "17D", "18A", "19A", "20A", "22C", "25A",
-            "26A", "27C", "30A", "30D"
+            "1A", "1B", "2C", "3B", "3C", "5A", "5C", "6A", "6B", "7D",
+            "8C", "8D", "10A", "10C", "11A", "11D", "12A", "12C", "12D",
+            "13C", "13D", "15A", "15B", "16A", "17B", "18A", "18C", "19D",
+            "20A", "21A", "21C", "22A", "22C", "22D", "23B", "23C", "23D",
+            "25A", "25B", "25C", "26A", "26D", "27A", "27C", "28D", "30D"
         ]
     },
 
     # =========================================================================
-    # 07. ANALISTA DE FACTURACIÓN
-    # =========================================================================
-    "07_ANALISTA_DE_FACTURACION": {
-        "nombre": "Analista de Facturación",
-        "departamento": "ADMINISTRACION_VENTAS",
-        "dimensiones": [
-            "Emisión Fiscal y Cumplimiento Normativo SENIAT",
-            "Control de Listas de Precios y Escalas de Descuento",
-            "Validación de Pedidos vs. Crédito y Stock Físico",
-            "Soporte Inmediato al Despacho y Cuadre de Guías"
-        ],
-        "claves": {
-            1: "D", 2: "B", 3: "A", 5: "C", 6: "D", 7: "B",
-            8: "A", 10: "C", 11: "D", 12: "B", 13: "A", 15: "D",
-            16: "B", 17: "C", 18: "A", 20: "D", 21: "B", 22: "C",
-            23: "A", 25: "D", 26: "B", 27: "C", 28: "A", 30: "D"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": [
-            "1A", "2A", "2C", "3B", "5A", "6A", "7C", "8D", "10A", "11A",
-            "11C", "13B", "15A", "17A", "18C", "19A", "20A", "22A", "25A",
-            "25C", "27A", "30A", "30C"
-        ]
-    },
-
-    # =========================================================================
-    # 08. ANALISTA DE LOGÍSTICA
+    # 08. ANALISTA DE LOGÍSTICA (CJS-LOG)
     # =========================================================================
     "08_ANALISTA_DE_LOGISTICA": {
         "nombre": "Analista de Logística",
@@ -455,25 +376,57 @@ CATALOGO_PERFILES = {
             "Coordinación Interdepartamental Almacén-Ruta"
         ],
         "claves": {
-            1: "C", 2: "A", 3: "D", 5: "B", 6: "C", 7: "A",
-            8: "D", 10: "B", 11: "C", 12: "A", 13: "D", 15: "B",
-            16: "C", 17: "A", 18: "D", 20: "B", 21: "C", 22: "A",
-            23: "D", 25: "B", 26: "C", 27: "A", 28: "D", 30: "B"
+            1:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            2:  {"B": 3, "A": 2, "C": 1, "D": 0},
+            3:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "C": 2, "A": 1, "B": 0},
+            6:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            7:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            8:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "C": 2, "A": 1, "B": 0},
+            11: {"C": 3, "D": 2, "B": 1, "A": 0},
+            12: {"B": 3, "C": 2, "D": 1, "A": 0},
+            13: {"A": 3, "B": 2, "D": 1, "C": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"C": 3, "B": 2, "A": 1, "D": 0},
+            16: {"D": 3, "A": 2, "B": 1, "C": 0},
+            17: {"A": 3, "D": 2, "B": 1, "C": 0},
+            18: {"B": 3, "D": 2, "A": 1, "C": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "B": 2, "D": 1, "A": 0},
+            21: {"D": 3, "B": 2, "C": 1, "A": 0},
+            22: {"B": 3, "A": 2, "D": 1, "C": 0},
+            23: {"A": 3, "C": 2, "B": 1, "D": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "B": 2, "A": 1, "C": 0},
+            26: {"B": 3, "C": 2, "D": 1, "A": 0},
+            27: {"B": 3, "A": 2, "D": 1, "C": 0},
+            28: {"A": 3, "B": 2, "C": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "2C", "3B", "5A", "6D", "7B", "8B", "10A", "11A", "12C",
-            "13B", "15A", "17C", "18A", "19A", "20C", "22B", "25A", "26A",
-            "27C", "30A", "30D"
+            "1A", "1B", "2C", "2D", "3B", "3D", "5A", "5B", "6A", "7C",
+            "7D", "8B", "8C", "8D", "10B", "10C", "11A", "11D", "12A",
+            "12D", "13B", "13D", "15A", "15D", "16A", "16C", "17C", "17D",
+            "18A", "18C", "19A", "19D", "20A", "21A", "21C", "22C", "22D",
+            "23B", "23D", "24A", "25A", "25C", "26A", "27A", "27D", "28C",
+            "28D", "30A", "30B"
         ]
     },
 
     # =========================================================================
-    # 09. ANALISTA DE SISTEMA SADA / CONTROL AGROALIMENTARIO
+    # 09. ANALISTA DE SISTEMA SADA / CONTROL AGROALIMENTARIO (CJS-SAD)
     # =========================================================================
     "09_ANALISTA_DE_SISTEMA_SADA": {
         "nombre": "Analista de Sistema SADA",
@@ -485,58 +438,122 @@ CATALOGO_PERFILES = {
             "Resguardo de Claves Institucionales y Legalidad"
         ],
         "claves": {
-            1: "A", 2: "C", 3: "B", 5: "D", 6: "A", 7: "C",
-            8: "B", 10: "D", 11: "A", 12: "C", 13: "B", 15: "D",
-            16: "A", 17: "C", 18: "B", 20: "D", 21: "A", 22: "C",
-            23: "B", 25: "D", 26: "A", 27: "C", 28: "B", 30: "D"
+            1:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            2:  {"B": 3, "C": 2, "A": 1, "D": 0},
+            3:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            4:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            5:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            6:  {"C": 3, "A": 2, "D": 1, "B": 0},
+            7:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            8:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "C": 2, "A": 1, "B": 0},
+            11: {"C": 3, "D": 2, "B": 1, "A": 0},
+            12: {"B": 3, "D": 2, "A": 1, "C": 0},
+            13: {"A": 3, "C": 2, "D": 1, "B": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"C": 3, "A": 2, "B": 1, "D": 0},
+            16: {"D": 3, "A": 2, "C": 1, "B": 0},
+            17: {"A": 3, "C": 2, "B": 1, "D": 0},
+            18: {"B": 3, "A": 2, "D": 1, "C": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"C": 3, "B": 2, "D": 1, "A": 0},
+            21: {"D": 3, "C": 2, "A": 1, "B": 0},
+            22: {"B": 3, "D": 2, "C": 1, "A": 0},
+            23: {"B": 3, "C": 2, "A": 1, "D": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"D": 3, "B": 2, "C": 1, "A": 0},
+            26: {"B": 3, "C": 2, "D": 1, "A": 0},
+            27: {"B": 3, "A": 2, "C": 1, "D": 0},
+            28: {"A": 3, "D": 2, "B": 1, "C": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1B", "2A", "3C", "5B", "6C", "7A", "8C", "10A", "11B", "12A",
-            "13A", "15A", "17B", "18C", "19A", "20A", "22B", "25A", "26B",
-            "27A", "30A", "30C"
+            "1A", "1B", "2A", "2D", "3B", "3C", "3D", "5A", "5C", "6D",
+            "7B", "7C", "7D", "8C", "8D", "10A", "10B", "11A", "11D",
+            "12C", "12D", "13B", "13D", "15A", "15B", "15D", "16A", "16B",
+            "17B", "17C", "17D", "18A", "18C", "19A", "19D", "20A", "20B",
+            "20D", "21A", "21B", "22A", "22D", "23A", "23D", "24A", "24D",
+            "25A", "25B", "25C", "26A", "26D", "27C", "27D", "28C", "28D",
+            "30A", "30B"
         ]
     },
 
     # =========================================================================
-    # 10. ANALISTAS DE LIQUIDACIÓN
+    # 11. ASESOR DE VENTAS (IPC-T)
     # =========================================================================
-    "10_ANALISTAS_DE_LIQUIDACION": {
-        "nombre": "Analistas de Liquidación",
-        "departamento": "LIQUIDACION_Y_CAJA",
+    "11_ASESOR_DE_VENTAS": {
+        "nombre": "Asesor de Ventas",
+        "departamento": "VENTAS_Y_COMERCIAL",
         "dimensiones": [
-            "Recepción y Cuadre de Facturas vs. Cobranzas de Ruta",
-            "Custodia de Valores (Efectivo, Divisas y Cheques)",
-            "Tratamiento de Rechazos, Devoluciones y Mermas",
-            "Cierre de Ruta y Auditoría Inmediata de Diferencias"
+            "Gestión y Cierre Comercial",
+            "Cobranza y Apego a Políticas",
+            "Disciplina en Ruta y Cobertura",
+            "Manejo de Objeciones y Ética"
         ],
         "claves": {
-            1: "B", 2: "D", 3: "A", 5: "C", 6: "B", 7: "D",
-            8: "A", 10: "C", 11: "B", 12: "D", 13: "A", 15: "C",
-            16: "B", 17: "D", 18: "A", 20: "C", 21: "B", 22: "D",
-            23: "A", 25: "C", 26: "B", 27: "D", 28: "A", 30: "C"
+            1:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            2:  {"C": 3, "D": 2, "A": 1, "B": 0},
+            3:  {"D": 3, "A": 2, "C": 1, "B": 0},
+            4:  {"B": 3, "C": 2, "A": 1, "D": 0},
+            5:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            6:  {"D": 3, "B": 2, "C": 1, "A": 0},
+            7:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            8:  {"C": 3, "B": 2, "A": 1, "D": 0},
+            9:  {"B": 3, "C": 2, "D": 1, "A": 0},
+            10: {"C": 3, "D": 2, "B": 1, "A": 0},
+            11: {"D": 3, "C": 2, "A": 1, "B": 0},
+            12: {"A": 3, "C": 2, "B": 1, "D": 0},
+            13: {"C": 3, "B": 2, "A": 1, "D": 0},
+            14: {"B": 3, "A": 2, "C": 1, "D": 0},
+            15: {"A": 3, "C": 2, "B": 1, "D": 0},
+            16: {"A": 3, "C": 2, "B": 1, "D": 0},
+            17: {"D": 3, "B": 2, "A": 1, "C": 0},
+            18: {"C": 3, "A": 2, "B": 1, "D": 0},
+            19: {"B": 3, "A": 2, "C": 1, "D": 0},
+            20: {"C": 3, "A": 2, "D": 1, "B": 0},
+            21: {"C": 3, "B": 2, "A": 1, "D": 0},
+            22: {"A": 3, "B": 2, "C": 1, "D": 0},
+            23: {"B": 3, "C": 2, "D": 1, "A": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"D": 3, "C": 2, "A": 1, "B": 0},
+            26: {"A": 3, "B": 2, "D": 1, "C": 0},
+            27: {"C": 3, "B": 2, "D": 1, "A": 0},
+            28: {"D": 3, "B": 2, "C": 1, "A": 0},
+            29: {"C": 3, "D": 2, "B": 1, "A": 0},
+            30: {"B": 3, "C": 2, "A": 1, "D": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "2A", "3B", "5A", "6A", "7B", "8C", "10A", "10B", "11A",
-            "12B", "13B", "15A", "17A", "18C", "19A", "20A", "22A", "25A",
-            "26A", "27A", "28C", "30A", "30D"
+            "1D", "3B", "4C", "4D", "5C", "5D", "6A", "6C", "8D", "9A",
+            "10B", "10D", "11A", "11B", "12D", "13B", "13D", "14D", "15C",
+            "15D", "17B", "17C", "18D", "19C", "19D", "20A", "20D", "22C",
+            "22D", "23A", "23D", "24D", "25A", "25B", "25C", "26C", "26D",
+            "27A", "27B", "28B", "28C", "29B", "30A", "30C", "30D"
         ]
     },
 
     # =========================================================================
-    # 16. AYUDANTE DE ALMACÉN Y DESPACHO (POLIVALENTE)
+    # 13. AYUDANTE ALMACÉN Y DESPACHO (CJS-AYAD)
     # =========================================================================
-    "16_AYUDANTES_ALMACEN_Y_DESPACHO_POLIVALENTE": {
-        "nombre": "Ayudante Almacén y Despacho (Polivalente)",
+    "13_AYUDANTE_ALMACEN_Y_DESPACHO": {
+        "nombre": "Ayudante Almacén y Despacho",
         "departamento": "OPERACIONES_LOGISTICAS",
         "dimensiones": [
             "Carga, Descarga y Cuidado de la Mercancía",
@@ -545,277 +562,889 @@ CATALOGO_PERFILES = {
             "Trabajo en Equipo, Apoyo al Chofer y Respeto"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "B",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "B",
-            23: "A", 25: "C", 26: "D", 27: "B", 28: "A", 30: "C"
+            1:  {"D": 3, "B": 2, "A": 1, "C": 0},
+            2:  {"B": 3, "C": 2, "D": 1, "A": 0},
+            3:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "A": 2, "C": 1, "B": 0},
+            6:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            7:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            8:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "A": 2, "C": 1, "B": 0},
+            11: {"C": 3, "D": 2, "B": 1, "A": 0},
+            12: {"B": 3, "C": 2, "A": 1, "D": 0},
+            13: {"A": 3, "B": 2, "D": 1, "C": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"C": 3, "B": 2, "A": 1, "D": 0},
+            16: {"D": 3, "C": 2, "A": 1, "B": 0},
+            17: {"A": 3, "B": 2, "C": 1, "D": 0},
+            18: {"B": 3, "D": 2, "A": 1, "C": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "A": 2, "B": 1, "D": 0},
+            21: {"D": 3, "B": 2, "C": 1, "A": 0},
+            22: {"B": 3, "D": 2, "C": 1, "A": 0},
+            23: {"A": 3, "C": 2, "B": 1, "D": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "A": 2, "B": 1, "C": 0},
+            26: {"B": 3, "D": 2, "C": 1, "A": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"B": 3, "C": 2, "D": 1, "A": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "A": 2, "D": 1, "B": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "1B", "2A", "3C", "5A", "6A", "7A", "7C", "8C", "10A",
-            "10B", "11B", "12A", "13C", "15A", "17B", "18A", "19A", "20A",
-            "20B", "22A", "23C", "25A", "26A", "27A", "28B", "30A", "30D"
+            "1C", "2A", "3C", "3D", "5B", "6A", "6B", "7C", "7D", "8C",
+            "8D", "9B", "10C", "11A", "12C", "12D", "13C", "13D", "15D",
+            "16B", "16C", "17D", "18A", "18C", "19A", "20B", "20D", "21A",
+            "22A", "23C", "23D", "24A", "25B", "25C", "26A", "26C", "27D",
+            "28C", "28D", "30B", "30D"
         ]
     },
 
     # =========================================================================
-    # 20. COORDINACIÓN Y SUPERVISIÓN DE VENTAS (INTEGRADO)
+    # 14. ASISTENCIA ADMINISTRATIVA CONTABLE (CJS-AAC)
     # =========================================================================
-    "20_COORDINACION_Y_SUPERVISION_DE_VENTAS_INTEGRADO": {
-        "nombre": "Coordinación y Supervisión de Ventas (Integrado)",
-        "departamento": "VENTAS_COMERCIAL",
+    "14_ASISTENCIA_ADMINISTRATIVA_CONTABLE": {
+        "nombre": "Asistencia Administrativa Contable",
+        "departamento": "CONTABILIDAD_Y_FINANZAS",
         "dimensiones": [
-            "Liderazgo en Campo y Cumplimiento de Cuotas de Venta",
-            "Auditoría de Rutas, Efectividad y Cobertura Real",
-            "Supervisión de Cobranzas y Disciplina de Crédito",
+            "Cierres Cata Suite",
+            "Libros Fiscales Compras/Ventas",
+            "Retenciones ISLR/SAMAT",
+            "Conciliaciones y Provisiones"
+        ],
+        "claves": {
+            1:  {"D": 3, "B": 2, "C": 1, "A": 0},
+            2:  {"B": 3, "D": 2, "C": 1, "A": 0},
+            3:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            6:  {"C": 3, "A": 2, "B": 1, "D": 0},
+            7:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            8:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "B": 2, "C": 1, "A": 0},
+            11: {"C": 3, "B": 2, "D": 1, "A": 0},
+            12: {"B": 3, "A": 2, "D": 1, "C": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"B": 3, "A": 2, "C": 1, "D": 0},
+            16: {"D": 3, "B": 2, "C": 1, "A": 0},
+            17: {"A": 3, "D": 2, "C": 1, "B": 0},
+            18: {"B": 3, "C": 2, "A": 1, "D": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "D": 2, "B": 1, "A": 0},
+            21: {"D": 3, "A": 2, "B": 1, "C": 0},
+            22: {"B": 3, "D": 2, "C": 1, "A": 0},
+            23: {"A": 3, "D": 2, "B": 1, "C": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"D": 3, "A": 2, "C": 1, "B": 0},
+            26: {"B": 3, "A": 2, "C": 1, "D": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"A": 3, "B": 2, "C": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
+        },
+        "sinceridad": {
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
+        },
+        "alertas_rojas": [
+            "1A", "1C", "2C", "2D", "3B", "3C", "3D", "5A", "6A", "6D",
+            "7C", "7D", "8C", "8D", "10A", "11B", "12C", "13B", "13D",
+            "15A", "15D", "16A", "16C", "17B", "17C", "18A", "18D", "19A",
+            "19D", "20A", "21C", "22A", "23B", "23D", "25B", "25C", "26C",
+            "26D", "27A", "27C", "27D", "28B", "30A"
+        ]
+    },
+
+    # =========================================================================
+    # 15. CONTADOR PÚBLICO (CJS-CPUB)
+    # =========================================================================
+    "15_CONTADOR": {
+        "nombre": "Contador Público",
+        "departamento": "CONTABILIDAD_Y_FINANZAS",
+        "dimensiones": [
+            "Estados Financieros VEN-NIF",
+            "Auditoría Fiscal (SENIAT)",
+            "Control Bancario y Pasivos",
+            "Exactitud de Asientos y Costos"
+        ],
+        "claves": {
+            1:  {"D": 3, "A": 2, "B": 1, "C": 0},
+            2:  {"B": 3, "D": 2, "C": 1, "A": 0},
+            3:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "A": 2, "B": 1, "C": 0},
+            6:  {"C": 3, "A": 2, "B": 1, "D": 0},
+            7:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            8:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "B": 2, "A": 1, "C": 0},
+            11: {"C": 3, "D": 2, "B": 1, "A": 0},
+            12: {"B": 3, "C": 2, "A": 1, "D": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"C": 3, "D": 2, "B": 1, "A": 0},
+            16: {"D": 3, "C": 2, "A": 1, "B": 0},
+            17: {"A": 3, "C": 2, "D": 1, "B": 0},
+            18: {"B": 3, "D": 2, "C": 1, "A": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"C": 3, "A": 2, "D": 1, "B": 0},
+            21: {"A": 3, "B": 2, "D": 1, "C": 0},
+            22: {"B": 3, "D": 2, "A": 1, "C": 0},
+            23: {"C": 3, "D": 2, "B": 1, "A": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"D": 3, "B": 2, "C": 1, "A": 0},
+            26: {"B": 3, "C": 2, "A": 1, "D": 0},
+            27: {"B": 3, "A": 2, "C": 1, "D": 0},
+            28: {"A": 3, "D": 2, "C": 1, "B": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
+        },
+        "sinceridad": {
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
+        },
+        "alertas_rojas": [
+            "1A", "1B", "1C", "2A", "3B", "3D", "5B", "5C", "6B", "6D",
+            "7B", "7C", "8C", "8D", "10A", "10C", "11A", "11B", "12A",
+            "12C", "13B", "15A", "15B", "16A", "16B", "17B", "17C", "18A",
+            "18C", "19D", "20A", "20B", "21B", "21C", "22A", "22C", "23A",
+            "23B", "25A", "26A", "26C", "27A", "27D", "28B", "28C", "30A"
+        ]
+    },
+
+    # =========================================================================
+    # 16. COORDINACIÓN DE VENTAS (CJS-CSV)
+    # =========================================================================
+    "16_COORDINACION_DE_VENTAS": {
+        "nombre": "Coordinación de Ventas",
+        "departamento": "DIRECCION_COMERCIAL",
+        "dimensiones": [
+            "Estrategia Territorial y Liderazgo en Calle",
+            "Auditoría de Rutas, Cobertura y Efectividad",
+            "Salud de Cartera, Crédito y Cobranzas",
             "Desarrollo de Vendedores y Ética Comercial"
         ],
         "claves": {
-            1: "C", 2: "A", 3: "D", 5: "B", 6: "C", 7: "A",
-            8: "D", 10: "B", 11: "C", 12: "A", 13: "D", 15: "B",
-            16: "C", 17: "A", 18: "D", 20: "B", 21: "C", 22: "A",
-            23: "D", 25: "B", 26: "C", 27: "A", 28: "D", 30: "B"
+            1:  {"D": 3, "B": 2, "A": 1, "C": 0},
+            2:  {"B": 3, "A": 2, "C": 1, "D": 0},
+            3:  {"A": 3, "C": 2, "D": 1, "B": 0},
+            4:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            5:  {"D": 3, "A": 2, "B": 1, "C": 0},
+            6:  {"B": 3, "C": 2, "A": 1, "D": 0},
+            7:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            8:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "A": 2, "B": 1, "C": 0},
+            11: {"C": 3, "D": 2, "B": 1, "A": 0},
+            12: {"B": 3, "C": 2, "D": 1, "A": 0},
+            13: {"A": 3, "D": 2, "B": 1, "C": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"B": 3, "A": 2, "D": 1, "C": 0},
+            16: {"D": 3, "B": 2, "C": 1, "A": 0},
+            17: {"A": 3, "B": 2, "C": 1, "D": 0},
+            18: {"B": 3, "D": 2, "A": 1, "C": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "B": 2, "D": 1, "A": 0},
+            21: {"C": 3, "A": 2, "B": 1, "D": 0},
+            22: {"B": 3, "C": 2, "D": 1, "A": 0},
+            23: {"A": 3, "C": 2, "B": 1, "D": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "B": 2, "C": 1, "A": 0},
+            26: {"B": 3, "A": 2, "D": 1, "C": 0},
+            27: {"B": 3, "D": 2, "C": 1, "A": 0},
+            28: {"A": 3, "B": 2, "D": 1, "C": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "2C", "3A", "3D", "5A", "5D", "6C", "7B", "8D", "10C",
-            "11D", "12D", "13A", "15A", "17D", "18A", "19A", "20A", "22B",
-            "25C", "26A", "27A", "28C", "30A", "30C"
+            "1C", "2D", "3B", "5C", "6D", "7B", "7D", "8C", "8D", "10B",
+            "10C", "11B", "12A", "13C", "15C", "16A", "16B", "17B", "17C",
+            "17D", "19D", "20A", "20D", "21B", "22A", "22D", "23B", "23D",
+            "25A", "25B", "25C", "27A", "27C", "28C", "30A", "30B"
         ]
     },
 
     # =========================================================================
-    # 21. COORDINADOR ADMINISTRATIVO
+    # 17. COORDINADOR ADMINISTRATIVO DE AGENCIA (CJS-COA)
     # =========================================================================
-    "21_COORDINADOR_ADMINISTRATIVO": {
-        "nombre": "Coordinador Administrativo",
-        "departamento": "ADMINISTRACION_CENTRAL",
+    "17_COORDINADOR_ADMINISTRATIVO_DE_AGENCIA": {
+        "nombre": "Coordinador Administrativo de Agencia",
+        "departamento": "ADMINISTRACION_DE_AGENCIA",
         "dimensiones": [
-            "Supervisión de Facturación, Caja y Cobranzas",
-            "Control Interno, Arqueos y Auditoría Operativa",
-            "Gestión de Suministros, Servicios y Cuentas por Pagar",
-            "Liderazgo Administrativo y Cumplimiento Normativo"
+            "Supervisión de Caja, Liquidación y Arqueos",
+            "Control Interno, Presupuesto y Auditoría de Agencia",
+            "Cumplimiento Fiscal, Nómina y Suministros",
+            "Continuidad Operativa y Liderazgo Local"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "B",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "A",
-            23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
+            1:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            2:  {"B": 3, "C": 2, "D": 1, "A": 0},
+            3:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "B": 2, "C": 1, "A": 0},
+            6:  {"C": 3, "B": 2, "D": 1, "A": 0},
+            7:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            8:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "A": 2, "C": 1, "B": 0},
+            11: {"C": 3, "A": 2, "B": 1, "D": 0},
+            12: {"B": 3, "A": 2, "D": 1, "C": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"C": 3, "B": 2, "A": 1, "D": 0},
+            16: {"D": 3, "B": 2, "A": 1, "C": 0},
+            17: {"A": 3, "B": 2, "D": 1, "C": 0},
+            18: {"B": 3, "C": 2, "D": 1, "A": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "D": 2, "A": 1, "B": 0},
+            21: {"D": 3, "A": 2, "B": 1, "C": 0},
+            22: {"B": 3, "C": 2, "A": 1, "D": 0},
+            23: {"A": 3, "D": 2, "C": 1, "B": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "B": 2, "A": 1, "C": 0},
+            26: {"B": 3, "D": 2, "C": 1, "A": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"A": 3, "D": 2, "C": 1, "B": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "2A", "2D", "3B", "5B", "7A", "7C", "8C", "10A", "11A",
-            "13B", "15A", "17B", "17D", "19A", "20A", "21C", "22C", "25A",
-            "26A", "27A", "28C", "30A", "30D"
+            "1C", "2A", "2D", "3B", "3D", "5A", "5C", "7C", "7D", "8B",
+            "8D", "10B", "10C", "11A", "11D", "12D", "13B", "13C", "14C",
+            "15D", "16C", "17B", "17D", "18A", "18D", "20B", "21A", "21C",
+            "22A", "22C", "22D", "23B", "24A", "25C", "26A", "26C", "27A",
+            "27D", "28C", "28D", "30A"
         ]
     },
 
     # =========================================================================
-    # 23. COORDINADOR DE TALENTO HUMANO
+    # 18. COORDINADOR DE PROCESOS (CJS-CPR)
     # =========================================================================
-    "23_COORDINADOR_DE_TALENTO_HUMANO": {
+    "18_COORDINADOR_DE_PROCESOS": {
+        "nombre": "Coordinador de Procesos",
+        "departamento": "CONTROL_DE_GESTION_Y_PROCESOS",
+        "dimensiones": [
+            "Verificación de Procesos y Auditoría de Devoluciones",
+            "Arqueos de Caja, Divisas y Conciliación Bancaria",
+            "Estandarización de Flujos y Capacitación Técnica",
+            "Integridad de Inventarios, Costos y Reportes"
+        ],
+        "claves": {
+            1:  {"D": 3, "A": 2, "C": 1, "B": 0},
+            2:  {"B": 3, "D": 2, "C": 1, "A": 0},
+            3:  {"A": 3, "C": 2, "D": 1, "B": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "B": 2, "C": 1, "A": 0},
+            6:  {"C": 3, "B": 2, "A": 1, "D": 0},
+            7:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            8:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "C": 2, "B": 1, "A": 0},
+            11: {"C": 3, "A": 2, "B": 1, "D": 0},
+            12: {"B": 3, "D": 2, "C": 1, "A": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"B": 3, "A": 2, "D": 1, "C": 0},
+            16: {"A": 3, "C": 2, "B": 1, "D": 0},
+            17: {"C": 3, "B": 2, "A": 1, "D": 0},
+            18: {"B": 3, "A": 2, "C": 1, "D": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"C": 3, "D": 2, "B": 1, "A": 0},
+            21: {"A": 3, "B": 2, "D": 1, "C": 0},
+            22: {"B": 3, "C": 2, "A": 1, "D": 0},
+            23: {"A": 3, "C": 2, "B": 1, "D": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "C": 2, "B": 1, "A": 0},
+            26: {"B": 3, "D": 2, "A": 1, "C": 0},
+            27: {"B": 3, "A": 2, "D": 1, "C": 0},
+            28: {"A": 3, "B": 2, "D": 1, "C": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
+        },
+        "sinceridad": {
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
+        },
+        "alertas_rojas": [
+            "1B", "2A", "2C", "3B", "3D", "5A", "5C", "6D", "7B", "7C",
+            "8C", "8D", "10A", "10B", "11B", "11D", "12A", "13C", "13D",
+            "15C", "15D", "16B", "16D", "17B", "17D", "18C", "18D", "19D",
+            "20A", "20D", "21B", "21D", "22C", "23B", "23D", "24A", "24D",
+            "25A", "25B", "25C", "26A", "26C", "27C", "27D", "28B", "28C",
+            "30A", "30B"
+        ]
+    },
+
+    # =========================================================================
+    # 19. COORDINADOR DE TALENTO HUMANO (CJS-CTH)
+    # =========================================================================
+    "19_COORDINADOR_DE_TALENTO_HUMANO": {
         "nombre": "Coordinador de Talento Humano",
         "departamento": "TALENTO_HUMANO",
         "dimensiones": [
-            "Apego a Normativa Laboral (LOTTT, Inpsasel, Seguro Social)",
-            "Gestión Disciplinaria y Resolución Neutral de Conflictos",
+            "Apego a Normativa Laboral y Selección",
+            "Gestión Disciplinaria y Resolución de Conflictos",
             "Auditoría y Supervisión de Nómina e Incidencias",
-            "Reclutamiento Técnico, Clima Laboral y Retención"
+            "Clima Laboral, Bienestar y Capacitación"
         ],
         "claves": {
-            1: "B", 2: "D", 3: "A", 5: "C", 6: "B", 7: "D",
-            8: "A", 10: "C", 11: "B", 12: "D", 13: "A", 15: "C",
-            16: "B", 17: "D", 18: "A", 20: "C", 21: "B", 22: "D",
-            23: "A", 25: "C", 26: "B", 27: "D", 28: "A", 30: "C"
+            1:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            2:  {"B": 3, "D": 2, "C": 1, "A": 0},
+            3:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            6:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            7:  {"A": 3, "D": 2, "C": 1, "B": 0},
+            8:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            9:  {"C": 3, "B": 2, "D": 1, "A": 0},
+            10: {"D": 3, "C": 2, "A": 1, "B": 0},
+            11: {"C": 3, "D": 2, "B": 1, "A": 0},
+            12: {"B": 3, "A": 2, "C": 1, "D": 0},
+            13: {"A": 3, "C": 2, "D": 1, "B": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"B": 3, "A": 2, "C": 1, "D": 0},
+            16: {"D": 3, "B": 2, "A": 1, "C": 0},
+            17: {"A": 3, "B": 2, "C": 1, "D": 0},
+            18: {"B": 3, "D": 2, "C": 1, "A": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"C": 3, "A": 2, "B": 1, "D": 0},
+            21: {"D": 3, "B": 2, "A": 1, "C": 0},
+            22: {"B": 3, "C": 2, "A": 1, "D": 0},
+            23: {"A": 3, "D": 2, "B": 1, "C": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "B": 2, "C": 1, "A": 0},
+            26: {"B": 3, "D": 2, "C": 1, "A": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"A": 3, "D": 2, "B": 1, "C": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1C", "2B", "3B", "5A", "6A", "7B", "8C", "10B", "11A", "12A",
-            "13C", "15A", "16A", "16C", "19A", "20A", "21A", "22B", "25B",
-            "26C", "27A", "30A", "30D"
+            "1A", "1B", "2A", "3C", "5B", "6A", "6C", "7C", "7D", "8B",
+            "8C", "9D", "10B", "11A", "12C", "15D", "17C", "17D", "18C",
+            "18D", "19A", "19D", "20A", "20D", "21A", "21C", "23B", "23C",
+            "25A", "25C", "27A", "27D", "28C", "30A"
         ]
     },
 
     # =========================================================================
-    # 25. DESPACHADOR
+    # 20. COORDINADOR DE OPERACIONES (CJS-COC)
     # =========================================================================
-    "25_DESPACHADOR": {
+    "20_COORDINADOR_DE_OPERACIONES": {
+        "nombre": "Coordinador de Operaciones",
+        "departamento": "OPERACIONES_Y_LOGISTICA",
+        "dimensiones": [
+            "Efectividad Operativa y Flujo de Despacho",
+            "Control Presupuestario, Flota y Mantenimiento",
+            "Seguridad Industrial, Normas 5S y Permisología",
+            "Continuidad de Sede, Inventarios y Liderazgo"
+        ],
+        "claves": {
+            1:  {"D": 3, "C": 2, "A": 1, "B": 0},
+            2:  {"B": 3, "C": 2, "A": 1, "D": 0},
+            3:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "B": 2, "C": 1, "A": 0},
+            6:  {"B": 3, "C": 2, "D": 1, "A": 0},
+            7:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            8:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            9:  {"C": 3, "B": 2, "D": 1, "A": 0},
+            10: {"D": 3, "B": 2, "C": 1, "A": 0},
+            11: {"C": 3, "B": 2, "A": 1, "D": 0},
+            12: {"B": 3, "C": 2, "A": 1, "D": 0},
+            13: {"A": 3, "C": 2, "D": 1, "B": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"B": 3, "A": 2, "C": 1, "D": 0},
+            16: {"D": 3, "C": 2, "A": 1, "B": 0},
+            17: {"A": 3, "D": 2, "B": 1, "C": 0},
+            18: {"B": 3, "D": 2, "C": 1, "A": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"C": 3, "D": 2, "A": 1, "B": 0},
+            21: {"D": 3, "B": 2, "A": 1, "C": 0},
+            22: {"B": 3, "A": 2, "C": 1, "D": 0},
+            23: {"A": 3, "D": 2, "C": 1, "B": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "C": 2, "A": 1, "B": 0},
+            26: {"B": 3, "D": 2, "C": 1, "A": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"A": 3, "C": 2, "D": 1, "B": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "D": 2, "B": 1, "A": 0}
+        },
+        "sinceridad": {
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
+        },
+        "alertas_rojas": [
+            "1B", "2A", "2D", "3C", "5C", "6A", "6D", "7B", "8C", "8D",
+            "10A", "10B", "10C", "12A", "12D", "13D", "15C", "16A", "16B",
+            "17C", "19A", "19D", "20A", "21A", "21C", "23B", "23C", "25A",
+            "25B", "26A", "26D", "27C", "27D", "28B", "30A", "30B"
+        ]
+    },
+
+    # =========================================================================
+    # 21. DESPACHADOR (CJS-DSP)
+    # =========================================================================
+    "21_DESPACHADOR": {
         "nombre": "Despachador",
         "departamento": "DESPACHO_Y_TRANSPORTE",
         "dimensiones": [
-            "Cotejo de Mercancía Física vs. Guía/Factura Legal",
-            "Auditoría de Carga y Amarre Seguro de Unidades",
-            "Atención a Choferes y Prevención de Mermas/Sobrantes",
-            "Despacho a Tiempo y Custodia del Precinto de Seguridad"
+            "Cotejo de Carga y Seguridad Vial",
+            "Estiba, Ruteo y Entrega a Cliente",
+            "Custodia de Valores, Facturas y Liquidación",
+            "Liderazgo en Ruta y Ética Operativa"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "B",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "B",
-            23: "A", 25: "C", 26: "D", 27: "B", 28: "A", 30: "C"
+            1:  {"D": 3, "B": 2, "A": 1, "C": 0},
+            2:  {"B": 3, "D": 2, "C": 1, "A": 0},
+            3:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"D": 3, "C": 2, "A": 1, "B": 0},
+            6:  {"B": 3, "C": 2, "A": 1, "D": 0},
+            7:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            8:  {"A": 3, "C": 2, "D": 1, "B": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "A": 2, "B": 1, "C": 0},
+            11: {"C": 3, "B": 2, "D": 1, "A": 0},
+            12: {"B": 3, "D": 2, "C": 1, "A": 0},
+            13: {"A": 3, "D": 2, "C": 1, "B": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"C": 3, "A": 2, "B": 1, "D": 0},
+            16: {"D": 3, "C": 2, "B": 1, "A": 0},
+            17: {"A": 3, "D": 2, "B": 1, "C": 0},
+            18: {"B": 3, "C": 2, "D": 1, "A": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"C": 3, "A": 2, "D": 1, "B": 0},
+            21: {"D": 3, "B": 2, "C": 1, "A": 0},
+            22: {"B": 3, "C": 2, "A": 1, "D": 0},
+            23: {"A": 3, "B": 2, "D": 1, "C": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "C": 2, "A": 1, "B": 0},
+            26: {"B": 3, "D": 2, "C": 1, "A": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"A": 3, "B": 2, "D": 1, "C": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"C": 3, "A": 2, "D": 1, "B": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "1B", "2A", "3B", "5A", "6A", "6D", "7A", "8C", "10A",
-            "10B", "11A", "12A", "13C", "15A", "17B", "18A", "19A", "20B",
-            "22C", "23C", "25A", "25D", "27A", "28B", "30A", "30D"
+            "1A", "1C", "2A", "2C", "3C", "5A", "5B", "6D", "7C", "7D",
+            "8B", "9B", "10B", "10C", "11A", "11D", "12A", "13B", "13C",
+            "13D", "15A", "15D", "16A", "16B", "17B", "17C", "18A", "18D",
+            "19A", "19D", "20B", "21A", "21C", "22C", "22D", "23C", "23D",
+            "25A", "25B", "25C", "26A", "26C", "27A", "27D", "28B", "28C",
+            "30A", "30B"
         ]
     },
 
     # =========================================================================
-    # 29. SUPERVISOR LOGÍSTICA, ALMACÉN Y DESPACHO (INTEGRADO)
+    # 22. MANTENIMIENTO Y LIMPIEZA INTEGRAL (CJS-MNL)
     # =========================================================================
-    "29_SUPERVISOR_LOGISTICA_ALMACEN_DESPACHO_INTEGRADO": {
-        "nombre": "Supervisor Logística, Almacén, Despacho (Integrado)",
-        "departamento": "CADENA_DE_SUMINISTRO",
-        "dimensiones": [
-            "Liderazgo Integral de la Operación y Cuadrillas",
-            "Control y Auditoría de Stock, Mermas y Diferencias",
-            "Sincronización de Salida y Retorno de Flota Primaria/Secundaria",
-            "Seguridad Industrial, Disciplina y Cero Pérdidas"
-        ],
-        "claves": {
-            1: "C", 2: "A", 3: "D", 5: "B", 6: "C", 7: "A",
-            8: "D", 10: "B", 11: "C", 12: "A", 13: "D", 15: "B",
-            16: "C", 17: "A", 18: "D", 20: "B", 21: "C", 22: "A",
-            23: "D", 25: "B", 26: "C", 27: "A", 28: "D", 30: "B"
-        },
-        "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
-        },
-        "alertas_rojas": [
-            "1A", "2C", "3B", "5A", "6A", "7D", "8B", "10A", "11B", "12A",
-            "13B", "15A", "17B", "18A", "19A", "20A", "22C", "25A", "26A",
-            "27A", "28C", "30A", "30D"
-        ]
-    },
-
-    # =========================================================================
-    # 30. MANTENIMIENTO Y LIMPIEZA
-    # =========================================================================
-    "30_MANTENIMIENTO_Y_LIMPIEZA": {
-        "nombre": "Mantenimiento y Limpieza",
+    "22_MANTENIMIENTO_Y_LIMPIEZA": {
+        "nombre": "Mantenimiento y Limpieza Integral",
         "departamento": "SERVICIOS_GENERALES",
         "dimensiones": [
-            "Diligencia en Higiene, Sanitización y Desinfección",
-            "Uso Responsable y Cuidadoso de Productos Químicos",
-            "Cuidado y Resguardo de Instalaciones y Bienes",
-            "Puntualidad, Discreción y Trabajo sin Supervisión"
+            "Higiene, Sanitización y Desinfección de Áreas",
+            "Uso Seguro de Químicos, EPP y Prevención de Riesgos",
+            "Cuidado de Instalaciones, Equipos y Resguardo",
+            "Puntualidad, Discreción y Disciplina Operativa"
         ],
         "claves": {
-            1: "A", 2: "C", 3: "B", 5: "D", 6: "A", 7: "C",
-            8: "B", 10: "D", 11: "A", 12: "C", 13: "B", 15: "D",
-            16: "A", 17: "C", 18: "B", 20: "D", 21: "A", 22: "C",
-            23: "B", 25: "D", 26: "A", 27: "C", 28: "B", 30: "D"
+            1:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            2:  {"B": 3, "C": 2, "A": 1, "D": 0},
+            3:  {"B": 3, "A": 2, "C": 1, "D": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"B": 3, "A": 2, "C": 1, "D": 0},
+            6:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            7:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            8:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            9:  {"C": 3, "B": 2, "D": 1, "A": 0},
+            10: {"D": 3, "A": 2, "C": 1, "B": 0},
+            11: {"B": 3, "A": 2, "D": 1, "C": 0},
+            12: {"B": 3, "A": 2, "C": 1, "D": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"A": 3, "C": 2, "B": 1, "D": 0},
+            16: {"B": 3, "A": 2, "D": 1, "C": 0},
+            17: {"A": 3, "B": 2, "C": 1, "D": 0},
+            18: {"B": 3, "A": 2, "C": 1, "D": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"B": 3, "A": 2, "C": 1, "D": 0},
+            21: {"A": 3, "B": 2, "C": 1, "D": 0},
+            22: {"A": 3, "B": 2, "D": 1, "C": 0},
+            23: {"A": 3, "D": 2, "B": 1, "C": 0},
+            24: {"B": 3, "D": 2, "A": 1, "C": 0},
+            25: {"D": 3, "C": 2, "A": 1, "B": 0},
+            26: {"B": 3, "A": 2, "C": 1, "D": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"A": 3, "C": 2, "B": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"A": 3, "D": 2, "B": 1, "C": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1C", "2A", "3A", "5B", "6C", "7A", "8A", "10A", "11B", "12B",
-            "13C", "15A", "17A", "18C", "19A", "20B", "22A", "25A", "26C",
-            "27A", "28B", "30A"
+            "1C", "3C", "5A", "5D", "6A", "6C", "7A", "7C", "8C", "10B",
+            "12A", "12C", "13B", "15B", "15C", "16C", "18B", "19A", "20A",
+            "20D", "22C", "24A", "25A", "25B", "25C", "26D", "28D"
         ]
     },
 
     # =========================================================================
-    # 31. MERCADERISTA / TRADE MARKETING
+    # 23. MERCADERISTA / PROMOCIÓN Y GESTIÓN COMERCIAL (CJS-MPR)
     # =========================================================================
-    "31_MERCADERISTA": {
+    "23_MERCADERISTA": {
         "nombre": "Mercaderista",
         "departamento": "TRADE_MARKETING",
         "dimensiones": [
-            "Exhibición Estratégica, Planometría y Espacios en Anaquel",
-            "Rotación FIFO/PEPS y Alerta Temprana de Vencimientos",
-            "Relación Comercial con Encargados de Supermercados",
-            "Reporte Fidedigno de Precios y Acciones de Competencia"
+            "Exhibición Estratégica, Planometría y Material POP",
+            "Rotación, Limpieza y Cuidado de Activos en Punto de Venta",
+            "Relación con Encargados, Apoyo Comercial y Cierre",
+            "Integridad en Promociones, Reportes y Ética"
         ],
         "claves": {
-            1: "B", 2: "D", 3: "A", 5: "C", 6: "B", 7: "D",
-            8: "A", 10: "C", 11: "B", 12: "D", 13: "A", 15: "C",
-            16: "B", 17: "D", 18: "A", 20: "C", 21: "B", 22: "D",
-            23: "A", 25: "C", 26: "B", 27: "D", 28: "A", 30: "C"
+            1:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            2:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            3:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            6:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            7:  {"B": 3, "A": 2, "C": 1, "D": 0},
+            8:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            9:  {"C": 3, "B": 2, "D": 1, "A": 0},
+            10: {"B": 3, "C": 2, "A": 1, "D": 0},
+            11: {"B": 3, "C": 2, "A": 1, "D": 0},
+            12: {"B": 3, "A": 2, "C": 1, "D": 0},
+            13: {"A": 3, "B": 2, "C": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"A": 3, "B": 2, "C": 1, "D": 0},
+            16: {"B": 3, "A": 2, "C": 1, "D": 0},
+            17: {"A": 3, "B": 2, "C": 1, "D": 0},
+            18: {"B": 3, "A": 2, "D": 1, "C": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"A": 3, "B": 2, "C": 1, "D": 0},
+            21: {"A": 3, "C": 2, "B": 1, "D": 0},
+            22: {"A": 3, "B": 2, "C": 1, "D": 0},
+            23: {"A": 3, "B": 2, "D": 1, "C": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"A": 3, "B": 2, "D": 1, "C": 0},
+            26: {"A": 3, "B": 2, "C": 1, "D": 0},
+            27: {"B": 3, "C": 2, "A": 1, "D": 0},
+            28: {"A": 3, "B": 2, "D": 1, "C": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"A": 3, "B": 2, "D": 1, "C": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "2A", "3C", "5A", "6A", "7C", "8B", "10A", "11A", "12B",
-            "13C", "15A", "17B", "17C", "18C", "19A", "20A", "22A", "25A",
-            "26C", "27C", "30A", "30C"
+            "1C", "2C", "3D", "6C", "7A", "7C", "7D", "10A", "10D", "11D",
+            "12D", "13D", "15D", "16D", "17B", "18C", "19D", "20D", "21D",
+            "25C", "26D"
         ]
     },
 
     # =========================================================================
-    # 32. MONTACARGUISTA
+    # 24. OPERADOR DE MONTACARGAS (CJS-MTC)
     # =========================================================================
-    "32_MONTACARGA": {
-        "nombre": "Montacarguista",
+    "24_OPERADOR_DE_MONTACARGAS": {
+        "nombre": "Operador de Montacargas",
         "departamento": "ALMACEN_OPERACIONES",
         "dimensiones": [
-            "Operación Segura de Maquinaria y Prevención de Accidentes",
-            "Inspección Diaria (Checklist: Batería, Frenos, Hidráulica)",
-            "Estiba en Altura, Capacidad de Carga y Amarre de Paletas",
-            "Cuidado de la Carga, Cero Averías y Disciplina Operativa"
+            "Operación Segura de Maquinaria y Prevención de Riesgos",
+            "Inspección Diaria (Frenos, Hidráulica, Cadenas, Combustible)",
+            "Estiba en Altura, Visibilidad, Rampa y Capacidad de Carga",
+            "Cuidado de la Carga, Integridad y Disciplina Operativa"
         ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "C", 7: "B",
-            8: "A", 10: "D", 11: "C", 12: "B", 13: "A", 15: "C",
-            16: "D", 17: "A", 18: "B", 20: "C", 21: "D", 22: "B",
-            23: "A", 25: "C", 26: "D", 27: "B", 28: "A", 30: "C"
+            1:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            2:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            3:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            4:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            5:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            6:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            7:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            8:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            9:  {"B": 3, "C": 2, "D": 1, "A": 0},
+            10: {"A": 3, "B": 2, "D": 1, "C": 0},
+            11: {"A": 3, "B": 2, "C": 1, "D": 0},
+            12: {"A": 3, "B": 2, "C": 1, "D": 0},
+            13: {"A": 3, "C": 2, "B": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"A": 3, "B": 2, "C": 1, "D": 0},
+            16: {"A": 3, "B": 2, "C": 1, "D": 0},
+            17: {"A": 3, "B": 2, "C": 1, "D": 0},
+            18: {"A": 3, "B": 2, "C": 1, "D": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"A": 3, "B": 2, "C": 1, "D": 0},
+            21: {"A": 3, "B": 2, "C": 1, "D": 0},
+            22: {"A": 3, "B": 2, "C": 1, "D": 0},
+            23: {"A": 3, "B": 2, "C": 1, "D": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"A": 3, "B": 2, "D": 1, "C": 0},
+            26: {"A": 3, "C": 2, "B": 1, "D": 0},
+            27: {"A": 3, "B": 2, "C": 1, "D": 0},
+            28: {"A": 3, "B": 2, "C": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"A": 3, "B": 2, "C": 1, "D": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
         "alertas_rojas": [
-            "1A", "1B", "2A", "3D", "5A", "6A", "7A", "7C", "8C", "10A",
-            "11B", "12A", "13C", "15A", "17B", "18A", "19A", "20B", "22C",
-            "23B", "23C", "23D", "25A", "26A", "26B", "27A", "28A", "30A"
+            "1C", "2D", "10A", "10B", "10C", "10D", "16A", "16B", "16C",
+            "16D", "25A", "25B", "25C", "25D"
         ]
     },
-    "34_VIGILANTE": {
-        "nombre": "Vigilante de Seguridad",
-        "departamento": "SEGURIDAD_INTEGRAL",
-        "dimensiones": ["Control de Accesos y Facturas", "Rondas Perimétricas y Brequeras", "Custodia de Llaves y Flota", "Disciplina y Relevo de Guardia"],
+
+    # =========================================================================
+    # 25. SUPERVISOR DE COBRANZA Y RECUPERACIÓN DE CARTERA (CJS-SCB)
+    # =========================================================================
+    "25_SUPERVISOR_DE_COBRANZA": {
+        "nombre": "Supervisor de Cobranza",
+        "departamento": "COBRANZAS_Y_CREDITO",
+        "dimensiones": [
+            "Análisis de Solvencia, Crédito y Desbloqueos",
+            "Auditoría de Cartera Vencida y Rutas P50/P60",
+            "Conciliación Bancaria, Retenciones y Custodia de Valores",
+            "Negociación de Cobros, Ética y Liderazgo de Equipo"
+        ],
         "claves": {
-            1: "D", 2: "B", 3: "A", 5: "D", 6: "B", 7: "A", 8: "A", 10: "D",
-            11: "C", 12: "B", 13: "A", 15: "C", 16: "D", 17: "A", 18: "B", 20: "C",
-            21: "D", 22: "A", 23: "A", 25: "D", 26: "B", 27: "B", 28: "A", 30: "C"
+            1:  {"D": 3, "C": 2, "B": 1, "A": 0},
+            2:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            3:  {"A": 3, "D": 2, "C": 1, "B": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            6:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            7:  {"A": 3, "C": 2, "D": 1, "B": 0},
+            8:  {"A": 3, "D": 2, "B": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"D": 3, "B": 2, "A": 1, "C": 0},
+            11: {"A": 3, "C": 2, "B": 1, "D": 0},
+            12: {"A": 3, "D": 2, "B": 1, "C": 0},
+            13: {"A": 3, "B": 2, "C": 1, "D": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"A": 3, "B": 2, "D": 1, "C": 0},
+            16: {"A": 3, "B": 2, "D": 1, "C": 0},
+            17: {"A": 3, "D": 2, "C": 1, "B": 0},
+            18: {"A": 3, "C": 2, "D": 1, "B": 0},
+            19: {"C": 3, "A": 2, "D": 1, "B": 0},
+            20: {"A": 3, "D": 2, "B": 1, "C": 0},
+            21: {"A": 3, "B": 2, "C": 1, "D": 0},
+            22: {"A": 3, "B": 2, "C": 1, "D": 0},
+            23: {"A": 3, "A": 2, "C": 1, "D": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"A": 3, "B": 2, "C": 1, "D": 0},
+            26: {"A": 3, "B": 2, "D": 1, "C": 0},
+            27: {"A": 3, "D": 2, "B": 1, "C": 0},
+            28: {"A": 3, "C": 2, "B": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"A": 3, "B": 2, "C": 1, "D": 0}
         },
         "sinceridad": {
-            4: {"trampa": "C", "sincero": "B"}, 9: {"trampa": "A", "sincero": "C"},
-            14: {"trampa": "D", "sincero": "A"}, 19: {"trampa": "B", "sincero": "C"},
-            24: {"trampa": "C", "sincero": "B"}, 29: {"trampa": "A", "sincero": "B"}
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
         },
-        "alertas_rojas": ["1A", "1B", "5A", "5B", "6D", "10A", "10B", "16A", "18A", "19A", "19D", "25B", "27A", "30A", "30D"]
+        "alertas_rojas": [
+            "1A", "7B", "10C", "11B", "12C", "15B", "15C", "16C", "18B", "18D",
+            "25D", "26C", "27B", "27D", "28D", "30D"
+        ]
+    },
+
+    # =========================================================================
+    # 26. SUPERVISOR DE LOGÍSTICA, ALMACÉN Y DESPACHO (CJS-GLA)
+    # =========================================================================
+    "26_SUPERVISOR_DE_LOGISTICA": {
+        "nombre": "Supervisor de Logística, Almacén y Despacho",
+        "departamento": "OPERACIONES_Y_LOGISTICA",
+        "dimensiones": [
+            "Flota, RCV, Estiba y Mantenimiento Vehicular",
+            "Almacén, Recepción, Rotación FIFO/PEPS y Devoluciones",
+            "Combustible, Planta Eléctrica, Rutas y Tiempos de Entrega",
+            "Seguridad Industrial, Primeros Auxilios y Ética Operativa"
+        ],
+        "claves": {
+            1:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            2:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            3:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            4:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            5:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            6:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            7:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            8:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"A": 3, "B": 2, "C": 1, "D": 0},
+            11: {"A": 3, "B": 2, "D": 1, "C": 0},
+            12: {"A": 3, "B": 2, "C": 1, "D": 0},
+            13: {"A": 3, "B": 2, "C": 1, "D": 0},
+            14: {"A": 3, "C": 2, "B": 1, "D": 0},
+            15: {"A": 3, "B": 2, "C": 1, "D": 0},
+            16: {"A": 3, "B": 2, "C": 1, "D": 0},
+            17: {"A": 3, "B": 2, "C": 1, "D": 0},
+            18: {"A": 3, "B": 2, "C": 1, "D": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"A": 3, "B": 2, "C": 1, "D": 0},
+            21: {"A": 3, "B": 2, "C": 1, "D": 0},
+            22: {"A": 3, "B": 2, "C": 1, "D": 0},
+            23: {"A": 3, "B": 2, "C": 1, "D": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"A": 3, "B": 2, "C": 1, "D": 0},
+            26: {"A": 3, "B": 2, "C": 1, "D": 0},
+            27: {"A": 3, "B": 2, "C": 1, "D": 0},
+            28: {"A": 3, "B": 2, "C": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"A": 3, "B": 2, "C": 1, "D": 0}
+        },
+        "sinceridad": {
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
+        },
+        "alertas_rojas": [
+            "1C", "2D", "3D", "5D", "6D", "7C", "8C", "13D", "15D", "17D",
+            "18D", "20D", "21D", "22D", "23D", "25D", "26D", "27D", "28D"
+        ]
+    },
+
+    # =========================================================================
+    # 27. VIGILANTE / SEGURIDAD INTEGRAL Y CONTROL DE ACCESOS (CJS-VIG)
+    # =========================================================================
+    "27_VIGILANTE": {
+        "nombre": "Vigilante de Seguridad",
+        "departamento": "SEGURIDAD_INTEGRAL",
+        "dimensiones": [
+            "Control de Accesos, Visitas y Revisión de Carga",
+            "Rondas Perimétricas, Prevención de Riesgos y Emergencias",
+            "Custodia de Llaves, Activos y Objetos Extraviados",
+            "Puntualidad, Relevo de Guardia, Libro y Disciplina"
+        ],
+        "claves": {
+            1:  {"C": 3, "B": 2, "A": 1, "D": 0},
+            2:  {"B": 3, "D": 2, "A": 1, "C": 0},
+            3:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            4:  {"B": 3, "A": 2, "D": 1, "C": 0},
+            5:  {"A": 3, "B": 2, "C": 1, "D": 0},
+            6:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            7:  {"A": 3, "C": 2, "B": 1, "D": 0},
+            8:  {"A": 3, "B": 2, "D": 1, "C": 0},
+            9:  {"C": 3, "D": 2, "B": 1, "A": 0},
+            10: {"A": 3, "B": 2, "C": 1, "D": 0},
+            11: {"A": 3, "B": 2, "C": 1, "D": 0},
+            12: {"A": 3, "B": 2, "C": 1, "D": 0},
+            13: {"A": 3, "B": 2, "C": 1, "D": 0},
+            14: {"A": 3, "B": 2, "C": 1, "D": 0},
+            15: {"A": 3, "B": 2, "C": 1, "D": 0},
+            16: {"A": 3, "C": 2, "B": 1, "D": 0},
+            17: {"A": 3, "B": 2, "C": 1, "D": 0},
+            18: {"A": 3, "B": 2, "C": 1, "D": 0},
+            19: {"C": 3, "D": 2, "A": 1, "B": 0},
+            20: {"A": 3, "C": 2, "D": 1, "B": 0},
+            21: {"A": 3, "B": 2, "C": 1, "D": 0},
+            22: {"A": 3, "B": 2, "D": 1, "C": 0},
+            23: {"A": 3, "B": 2, "C": 1, "D": 0},
+            24: {"B": 3, "A": 2, "D": 1, "C": 0},
+            25: {"A": 3, "B": 2, "D": 1, "C": 0},
+            26: {"A": 3, "B": 2, "C": 1, "D": 0},
+            27: {"A": 3, "B": 2, "C": 1, "D": 0},
+            28: {"A": 3, "B": 2, "C": 1, "D": 0},
+            29: {"B": 3, "D": 2, "C": 1, "A": 0},
+            30: {"A": 3, "B": 2, "C": 1, "D": 0}
+        },
+        "sinceridad": {
+            4:  {"trampa": "C", "sincero": "B"},
+            9:  {"trampa": "A", "sincero": "C"},
+            14: {"trampa": "D", "sincero": "A"},
+            19: {"trampa": "B", "sincero": "C"},
+            24: {"trampa": "C", "sincero": "B"},
+            29: {"trampa": "A", "sincero": "B"}
+        },
+        "alertas_rojas": [
+            "1D", "2C", "3C", "5C", "5D", "6D", "7B", "8C", "10C", "11D",
+            "12D", "13D", "15D", "16D", "17D", "18D", "20D", "21D", "22D",
+            "23D", "25C", "26D", "27D", "28D", "30D"
+        ]
     }
-}
 
